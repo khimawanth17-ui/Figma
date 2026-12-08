@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventHub - Event Registration</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <script src="{% static 'script.js' %}"></script>
+</head>
+<body>
+
+  <!-- Frame: Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" data-screen="home">Event<span>Hub</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" data-screen="home">Home</a>
+        <a href="#events" data-screen="home" data-scroll="events">Events</a>
+        <a href="#register" data-screen="register" class="btn btn-small">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Frame: Home screen -->
+    <section id="screen-home" class="screen active">
+
+      <div class="hero">
+        <div class="container hero-inner">
+          <h1>Discover &amp; Register for Amazing Events</h1>
+          <p>Workshops, hackathons and talks. Reserve your seat in under a minute.</p>
+          <button class="btn btn-large" data-screen="register">Register Now</button>
+        </div>
+      </div>
+
+      <div class="container" id="events">
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="grid">
+
+          <article class="card col-4">
+            <div class="card-badge">Workshop</div>
+            <h3>Web Development Bootcamp</h3>
+            <p class="meta">&#128197; 15 Jan 2027 &nbsp;|&nbsp; &#128205; Main Auditorium</p>
+            <p>Hands-on HTML, CSS, JavaScript and Django in one day.</p>
+            <button class="btn btn-outline" data-register="Web Development Bootcamp">Register</button>
+          </article>
+
+          <article class="card col-4">
+            <div class="card-badge">Competition</div>
+            <h3>24-Hour Hackathon</h3>
+            <p class="meta">&#128197; 28 Jan 2027 &nbsp;|&nbsp; &#128205; Innovation Lab</p>
+            <p>Build a working prototype with your team and win prizes.</p>
+            <button class="btn btn-outline" data-register="24-Hour Hackathon">Register</button>
+          </article>
+
+          <article class="card col-4">
+            <div class="card-badge">Talk</div>
+            <h3>UI/UX Design with Figma</h3>
+            <p class="meta">&#128197; 05 Feb 2027 &nbsp;|&nbsp; &#128205; Seminar Hall</p>
+            <p>Learn frames, auto layout and prototyping from industry designers.</p>
+            <button class="btn btn-outline" data-register="UI/UX Design with Figma">Register</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Frame: Registration form screen -->
+    <section id="screen-register" class="screen">
+      <div class="container narrow">
+        <h2 class="section-title">Event Registration</h2>
+
+        <form id="registrationForm" class="form-card" novalidate>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+            <small class="error" id="fullNameError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
+              <small class="error" id="emailError"></small>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number">
+              <small class="error" id="phoneError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="organization">College / Organization</label>
+            <input type="text" id="organization" name="organization" placeholder="Your college or company">
+            <small class="error" id="organizationError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventSelect">Select Event</label>
+              <select id="eventSelect" name="event">
+                <option value="">-- Choose an event --</option>
+                <option>Web Development Bootcamp</option>
+                <option>24-Hour Hackathon</option>
+                <option>UI/UX Design with Figma</option>
+              </select>
+              <small class="error" id="eventSelectError"></small>
+            </div>
+            <div class="form-group">
+              <label for="tickets">Number of Tickets</label>
+              <input type="number" id="tickets" name="tickets" min="1" max="5" value="1">
+              <small class="error" id="ticketsError"></small>
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="terms" name="terms">
+            <label for="terms">I agree to the event terms and conditions</label>
+          </div>
+          <small class="error" id="termsError"></small>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-screen="home">Cancel</button>
+            <button type="submit" class="btn">Submit Registration</button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- Frame: Confirmation screen -->
+    <section id="screen-confirm" class="screen">
+      <div class="container narrow">
+        <div class="form-card confirm-card">
+          <div class="tick">&#10004;</div>
+          <h2>Registration Successful!</h2>
+          <p>Thank you, <strong id="confName"></strong>. Your seat is confirmed.</p>
+
+          <dl class="summary">
+            <dt>Registration ID</dt><dd id="confId"></dd>
+            <dt>Event</dt><dd id="confEvent"></dd>
+            <dt>Tickets</dt><dd id="confTickets"></dd>
+            <dt>Email</dt><dd id="confEmail"></dd>
+          </dl>
+
+          <button class="btn" data-screen="home">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Frame: Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>HARSH DATTATRAY MORE | Register Number: 26009045</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
